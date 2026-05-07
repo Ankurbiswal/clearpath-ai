@@ -1,0 +1,6 @@
+borrower_name,annual_income,monthly_income,existing_loan_amount,loan_amount_requested,dti_ratio,bank_balance_avg,credit_score_existing,credit_utilization_pct,num_hard_inquiries_6months,gst_filing_regular,years_in_business,num_existing_loans,repayment_history_pct,pending_invoice_amount,monthly_revenue
+Ramesh_Surat_Textiles,600000,50000,200000,400000,0.43,150000,612,65,3,1,6,2,82,230000,55000
+Priya_Chennai_Exports,2500000,208333,300000,1500000,0.15,800000,745,25,1,1,12,1,97,500000,250000
+Vikram_Delhi_Manufacturing,350000,29167,400000,2000000,0.58,45000,520,88,7,0,1,4,55,0,30000
+Anita_Mumbai_Retail,900000,75000,250000,500000,0.38,180000,640,55,2,1,5,1,90,300000,85000
+Suresh_Bangalore_Services,700000,58333,350000,800000,0.45,120000,625,70,4,0,4,3,78,180000,65000

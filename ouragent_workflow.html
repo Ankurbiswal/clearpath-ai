@@ -1,0 +1,365 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:transparent;font-family:var(--font-sans,sans-serif);font-size:13px}
+.wrap{padding:10px 8px 24px}
+.ph{text-align:center;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 0 8px;color:var(--color-text-secondary)}
+.ph-box{border:1px dashed var(--color-border-tertiary);border-radius:10px;padding:10px 10px 14px;margin-bottom:4px}
+.ph1-c{border-color:#4a9eff55}.ph2-c{border-color:#e8891a55}.ph3-c{border-color:#9b4dca55}.ph3b-c{border-color:#c0392b55}.ph4-c{border-color:#e8891a55}.ph5-c{border-color:#27ae6055}.phF-c{border-color:#e05a2b55}
+
+.nb{display:flex;align-items:center;gap:9px;border:1px solid var(--color-border-tertiary);border-radius:9px;padding:7px 12px 7px 8px;background:var(--color-background-primary);cursor:pointer;transition:box-shadow .15s}
+.nb:hover{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ni{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ni svg{width:16px;height:16px}
+.nl{font-size:12px;font-weight:600;color:var(--color-text-primary);line-height:1.2}
+.ns{font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+.nn{font-size:9px;font-weight:700;color:var(--color-text-secondary);margin-right:1px}
+.fix-tag{font-size:8px;font-weight:700;background:#fff3cd;color:#856404;border:1px solid #ffc107;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+
+.ic-input{background:#1a1a2e}.ic-llm{background:#4a9eff}.ic-custom{background:#9b4dca}.ic-classifier{background:#e8891a}.ic-condition{background:#c0392b}.ic-loop{background:#27ae60}.ic-handoff{background:#c0396b}.ic-output{background:#1e8449}.ic-evaluator{background:#c0392b}.ic-retry{background:#555}.ic-prompt{background:#2980b9}.ic-merge{background:#1e8449}.ic-knowledge{background:#6c3483}.ic-tools{background:#16a085}
+
+.arr{display:flex;justify-content:center;height:18px;align-items:center}
+.arr-line{width:2px;height:18px;background:var(--color-border-secondary);position:relative}
+.arr-line::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--color-border-secondary)}
+
+.split{display:flex;gap:8px;margin-top:8px}
+.split-col{flex:1;display:flex;flex-direction:column;align-items:center}
+.split-line{width:2px;height:14px;margin-bottom:3px}
+.pill{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:3px;text-align:center;white-space:nowrap}
+.pill-green{background:#d5f5e3;color:#1e8449}
+.pill-amber{background:#fdebd0;color:#9c6500}
+.pill-red{background:#fadbd8;color:#922b21}
+.pill-blue{background:#d6eaf8;color:#1a5276}
+.pill-purple{background:#e8daef;color:#6c3483}
+.pill-fix{background:#fff3cd;color:#856404}
+
+.hmerge{display:flex;align-items:center;margin:2px 0}
+.hmerge-line{flex:1;height:2px;background:var(--color-border-secondary)}
+.hmerge-down{width:2px;height:14px;background:var(--color-border-secondary);position:relative;margin:0 auto}
+.hmerge-down::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--color-border-secondary)}
+
+.loop-wrap{display:flex;gap:6px;align-items:stretch}
+.loop-side{border-left:2px dashed #9b4dca;border-top:2px dashed #9b4dca;border-bottom:2px dashed #9b4dca;width:24px;border-radius:6px 0 0 6px;display:flex;align-items:center;justify-content:center}
+.loop-label{font-size:8px;font-weight:700;color:#9b4dca;writing-mode:vertical-rl;letter-spacing:.05em}
+.loop-box{flex:1}
+
+.bypass-box{border:2px dashed #c0392b;border-radius:8px;padding:6px 8px;margin:6px 0;background:#fff5f5;display:flex;align-items:center;gap:6px}
+.bypass-label{font-size:10px;font-weight:700;color:#c0392b}
+
+.conf-block{border:1px solid var(--color-border-tertiary);border-radius:8px;overflow:hidden;margin:4px 0}
+.conf-high{background:#d5f5e355;padding:6px 10px;border-bottom:1px solid var(--color-border-tertiary)}
+.conf-low{background:#fadbd855;padding:6px 10px}
+.conf-label{font-size:9px;font-weight:700;margin-bottom:3px}
+.conf-label-high{color:#1e8449}
+.conf-label-low{color:#922b21}
+</style>
+
+<div class="wrap">
+
+<!-- FIX SUMMARY -->
+<div style="background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:8px 12px;margin-bottom:12px">
+  <div style="font-size:11px;font-weight:700;color:#856404;margin-bottom:4px">✅ 6 Fixes Applied</div>
+  <div style="font-size:10px;color:#856404;line-height:1.7">
+    FIX 1 · HIGH conf ≥0.7 → proceed · LOW conf → call tools<br>
+    FIX 2 · Rehab gap&gt;100 bypasses ReAct loop → goes to N18 directly<br>
+    FIX 3 · N3 changed from Custom Code → Tools node<br>
+    FIX 4 · Gap thresholds: &lt;50 / 50–100 / &gt;100 (not 80/150)<br>
+    FIX 5 · N19 FAIL → N20 Human Handoff (not back to N6)<br>
+    FIX 6 · Rehab path: N18 Knowledge first → N16 Alt match second
+  </div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="ph-box ph1-c">
+<div class="ph">Phase 1 · Intake</div>
+<div class="nb" onclick="sendPrompt('What does N1 Input node receive — borrower profile and denial data?')">
+  <div class="ni ic-input"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N1</span> Loan denial input</div><div class="ns">Input · borrower profile + denial data</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+<div class="nb" onclick="sendPrompt('What does N2 XGBoost credit scorer Custom Code output — score 0-850?')">
+  <div class="ni ic-custom"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N2</span> XGBoost credit scorer</div><div class="ns">Custom Code · score 0–850</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+<div class="nb" onclick="sendPrompt('N3 is now a Tools node not Custom Code — what SHAP tools does it run to get top 5 factors and delta?')">
+  <div class="ni ic-tools"><svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3-3a1 1 0 000-1.4l-1.6-1.6a1 1 0 00-1.4 0l-3 3z" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19L3 21M9.26 9.26L5 19l-2 2 10-4.26" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N3</span> SHAP explainer <span class="fix-tag">FIX 3 · now Tools</span></div><div class="ns">Tools · top-5 factors + delta</div></div>
+</div>
+</div>
+
+<div class="arr"><div class="arr-line"></div></div>
+
+<!-- PHASE 2 -->
+<div class="ph-box ph2-c">
+<div class="ph">Phase 2 · Triage</div>
+<div class="nb" onclick="sendPrompt('How does N4 Borrower mode classifier split into 3 branches with thresholds gap 50 and 100?')">
+  <div class="ni ic-classifier"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6M9 6l3-3 3 3M7 13h10M5 18h4M15 18h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N4</span> Borrower mode classifier <span class="fix-tag">FIX 4 · thresholds fixed</span></div><div class="ns">Classifier/Router · 3 mode branches</div></div>
+</div>
+
+<div class="split">
+  <div class="split-col">
+    <div class="split-line" style="background:#27ae60"></div>
+    <div class="pill pill-green">Remediable · gap &lt;50</div>
+    <div style="font-size:9px;color:#1e8449;font-weight:600;margin-bottom:2px">→ N5 Memory</div>
+  </div>
+  <div class="split-col">
+    <div class="split-line" style="background:#e8891a"></div>
+    <div class="pill pill-amber">Partial · gap 50–100</div>
+    <div style="font-size:9px;color:#9c6500;font-weight:600;margin-bottom:2px">→ N5 Memory</div>
+  </div>
+  <div class="split-col">
+    <div class="split-line" style="background:#c0392b"></div>
+    <div class="pill pill-red">Rehab · gap &gt;100 <span class="fix-tag">FIX 2</span></div>
+    <div style="font-size:9px;color:#922b21;font-weight:700;margin-bottom:2px">⚡ SKIP → N18</div>
+  </div>
+</div>
+
+<!-- Remediable + Partial merge to N5 -->
+<div style="display:flex;align-items:center;margin:6px 0 2px">
+  <div style="flex:2;height:2px;background:var(--color-border-secondary)"></div>
+  <div style="width:2px;height:14px;background:var(--color-border-secondary);position:relative">
+    <div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--color-border-secondary)"></div>
+  </div>
+  <div style="flex:2;height:2px;background:var(--color-border-secondary)"></div>
+  <div style="flex:1"></div>
+</div>
+
+<div style="display:flex;gap:8px;align-items:flex-start">
+<div style="flex:4">
+<div class="nb" onclick="sendPrompt('What does N5 Memory Context node store from the triage phase?')">
+  <div class="ni ic-loop"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9h12a4 4 0 010 8H8M4 9l3-3M4 9l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N5</span> Memory / Context</div><div class="ns">Memory · stores score + mode + SHAP (Remediable + Partial only)</div></div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;padding-top:4px">
+  <div style="font-size:9px;font-weight:700;color:#c0392b;text-align:center">Rehab<br>bypass ↓</div>
+  <div style="width:2px;flex:1;background:#c0392b;margin-top:3px;border-left:2px dashed #c0392b"></div>
+</div>
+</div>
+</div>
+
+<div class="arr"><div class="arr-line"></div></div>
+
+<!-- PHASE 3 -->
+<div class="ph-box ph3-c">
+<div class="ph">Phase 3 · ReAct Loop — Remediable + Partial only</div>
+
+<div class="loop-wrap">
+<div class="loop-side"><span class="loop-label">loop back to N6</span></div>
+<div class="loop-box">
+
+<div class="nb" onclick="sendPrompt('What is the N6 ReAct prompt template — Thought Action Observe structure?')">
+  <div class="ni ic-prompt"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#fff" stroke-width="1.8"/><path d="M8 9h8M8 12h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N6</span> ReAct prompt template</div><div class="ns">Prompt Template · Thought/Action/Observe</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('What does N7 LLM reasoning engine select — tool choice and confidence score?')">
+  <div class="ni ic-llm"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N7</span> LLM reasoning engine</div><div class="ns">LLM Step · selects tool + confidence</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<!-- N8 FIXED confidence logic -->
+<div class="nb" onclick="sendPrompt('N8 confidence gate FIXED: HIGH confidence >= 0.7 proceeds directly to N11. LOW confidence < 0.7 calls simulation tools N9. Explain why this is the correct logic.')">
+  <div class="ni ic-condition"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6M9 6l3-3 3 3M8 14h8M6 19h4M14 19h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div>
+    <div class="nl"><span class="nn">N8</span> Confidence gate <span class="fix-tag">FIX 1 · CRITICAL</span></div>
+    <div class="ns">Condition/Branch · conf ≥ 0.7?</div>
+  </div>
+</div>
+
+<!-- Confidence split — FIXED -->
+<div class="conf-block" style="margin-top:6px">
+  <div class="conf-high">
+    <div class="conf-label conf-label-high">✅ HIGH CONF ≥ 0.7 → skip tools → go directly to N11</div>
+    <div style="font-size:9px;color:var(--color-text-secondary)">Already confident enough — no need for simulation</div>
+  </div>
+  <div class="conf-low">
+    <div class="conf-label conf-label-low">❌ LOW CONF &lt; 0.7 → call N9 Simulation Tools</div>
+    <div style="font-size:9px;color:var(--color-text-secondary)">Need more data — run simulation to build confidence</div>
+  </div>
+</div>
+
+<div class="arr"><div class="arr-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('What does N9 Simulation tool executor Custom Code run — 1 of 8 sim tools to gather more data?')">
+  <div class="ni ic-custom"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N9</span> Simulation tool executor</div><div class="ns">Custom Code · runs 1 of 8 sim tools (LOW CONF path only)</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('How does N10 Tool retry fallback work — 3 tries then estimate, API fail triggers N23?')">
+  <div class="ni ic-retry"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8M20 12a8 8 0 01-8 8M4 12H2M20 12h2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 4l2-2-2-2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div>
+    <div class="nl"><span class="nn">N10</span> Tool retry / fallback</div>
+    <div class="ns">Retry/Fallback · 3 tries then estimate</div>
+    <div style="font-size:9px;color:#e05a2b;font-weight:600;margin-top:1px">API fail → N23 Global Fallback ···→</div>
+  </div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<!-- N11 — receives both HIGH CONF and LOW CONF paths -->
+<div style="background:#eaf4fb;border:1px solid #aed6f1;border-radius:7px;padding:4px 8px;font-size:9px;color:#1a5276;font-weight:600;text-align:center;margin-bottom:4px">
+  ↑ HIGH CONF path joins here directly from N8
+</div>
+<div class="nb" onclick="sendPrompt('N11 Score projection check receives both paths — HIGH CONF direct from N8, LOW CONF after N9 and N10. Score >= 650 exits loop, score < 650 loops back.')">
+  <div class="ni ic-evaluator"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="1.8"/><path d="M12 8v4M12 16h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N11</span> Score projection check</div><div class="ns">Evaluator/Guardrail · score ≥ 650?</div></div>
+</div>
+<div style="display:flex;justify-content:space-between;padding:2px 4px;margin-top:2px">
+  <span style="font-size:9px;font-weight:700;color:#c0392b">↓ score &lt;650 → N12 loop</span>
+  <span style="font-size:9px;font-weight:700;color:#27ae60">score ≥650 → N13 Router ···→</span>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('N12 ReAct loop controller Loop node — max 5 iterations, sends back to N6 when score still below 650')">
+  <div class="ni ic-loop"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9h12a4 4 0 010 8H8M4 9l3-3M4 9l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N12</span> ReAct loop controller</div><div class="ns">Loop · max 5 iters → back to N6</div></div>
+</div>
+
+</div><!-- loop-box -->
+</div><!-- loop-wrap -->
+</div><!-- phase 3 -->
+
+<div class="arr"><div class="arr-line"></div></div>
+
+<!-- PHASE 3B: REHAB BYPASS -->
+<div class="ph-box ph3b-c">
+<div class="ph" style="color:#c0392b">Phase 3B · Rehab Path — gap &gt;100 bypass <span class="fix-tag">FIX 2 + FIX 6</span></div>
+
+<div style="background:#fadbd8;border:1px solid #e74c3c;border-radius:7px;padding:5px 10px;font-size:9px;font-weight:700;color:#922b21;text-align:center;margin-bottom:8px">
+  ⚡ Rehab skips ReAct loop entirely — enters here from N4
+</div>
+
+<div class="nb" onclick="sendPrompt('N18 Knowledge Retrieval is FIRST in rehab path — what RBI PMMY MUDRA schemes does it retrieve?')">
+  <div class="ni ic-knowledge"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C8 3 5 6 5 10c0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="#fff" stroke-width="1.8"/></svg></div>
+  <div><div class="nl"><span class="nn">N18</span> Scheme knowledge retrieval <span class="fix-tag">FIX 6 · first</span></div><div class="ns">Knowledge Retrieval · RBI/PMMY/MUDRA</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('N16 Alt funding match is SECOND in rehab path after N18 Knowledge Retrieval — what Custom Code matching does it do?')">
+  <div class="ni ic-custom"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N16</span> Alt funding match <span class="fix-tag">FIX 6 · second</span></div><div class="ns">Custom Code · matches schemes to borrower</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('N15 Rehab plan LLM generates the rehab plan — what does it output for gap > 100 borrowers?')">
+  <div class="ni ic-llm"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N15</span> Rehab plan LLM</div><div class="ns">LLM Step · generates rehab plan → joins N17</div></div>
+</div>
+</div>
+
+<div class="arr"><div class="arr-line"></div></div>
+
+<!-- PHASE 4 -->
+<div class="ph-box ph4-c">
+<div class="ph">Phase 4 · Output Routing — N13 Router (from ReAct loop score≥650)</div>
+
+<div class="nb" onclick="sendPrompt('N13 Outcome path router receives from N11 score >= 650 exit — how does it split into 3 output branches?')">
+  <div class="ni ic-classifier"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6M9 6l3-3 3 3M7 13h10M5 18h4M15 18h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N13</span> Outcome path router</div><div class="ns">Classifier/Router · 3 output branches</div></div>
+</div>
+
+<div class="split">
+  <div class="split-col">
+    <div class="split-line" style="background:#4a9eff"></div>
+    <div class="pill pill-blue">Path found</div>
+    <div class="nb" style="width:100%" onclick="sendPrompt('N14 Roadmap LLM generates the full roadmap for path found cases')">
+      <div class="ni ic-llm" style="width:24px;height:24px;border-radius:5px"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div><div style="font-size:10px;font-weight:600;color:var(--color-text-primary)">N14 · Roadmap LLM</div><div class="ns">LLM Step</div></div>
+    </div>
+  </div>
+  <div class="split-col">
+    <div class="split-line" style="background:#9b4dca"></div>
+    <div class="pill pill-purple">Partial</div>
+    <div class="nb" style="width:100%" onclick="sendPrompt('N15 Rehab plan LLM handles partial cases from N13 router too')">
+      <div class="ni ic-llm" style="width:24px;height:24px;border-radius:5px"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div><div style="font-size:10px;font-weight:600;color:var(--color-text-primary)">N15 · Rehab plan LLM</div><div class="ns">LLM Step</div></div>
+    </div>
+  </div>
+  <div class="split-col">
+    <div class="split-line" style="background:#c0392b"></div>
+    <div class="pill pill-red">No path</div>
+    <div class="nb" style="width:100%" onclick="sendPrompt('N16 Alt funding match handles no path cases from N13 router')">
+      <div class="ni ic-custom" style="width:24px;height:24px;border-radius:5px"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div style="font-size:10px;font-weight:600;color:var(--color-text-primary)">N16 · Alt funding</div><div class="ns">Custom Code</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="hmerge" style="margin-top:8px"><div class="hmerge-line"></div><div class="hmerge-down"></div><div class="hmerge-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('N17 Plan merge Merge/Join combines all three paths plus rehab path from N15 — unify plan and context')">
+  <div class="ni ic-merge"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7l4 5 4-5M12 12v5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N17</span> Plan merge</div><div class="ns">Merge/Join · unify plan + context (all paths including rehab)</div></div>
+</div>
+</div>
+
+<div class="arr"><div class="arr-line"></div></div>
+
+<!-- PHASE 5 -->
+<div class="ph-box ph5-c">
+<div class="ph">Phase 5 · Quality + Delivery</div>
+
+<!-- N19 FIXED -->
+<div class="nb" onclick="sendPrompt('N19 Output guardrail FIXED: PASS goes to N20 Human Handoff check. FAIL also goes to N20 for escalation — NOT back to N6 anymore. Explain this fix.')">
+  <div class="ni ic-evaluator"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="1.8"/><path d="M12 8v4M12 16h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div>
+    <div class="nl"><span class="nn">N19</span> Output guardrail <span class="fix-tag">FIX 5 · CRITICAL</span></div>
+    <div class="ns">Evaluator/Guardrail · feasibility check</div>
+    <div style="display:flex;gap:12px;margin-top:3px">
+      <span style="font-size:9px;font-weight:700;color:#27ae60">↓ PASS → N20</span>
+      <span style="font-size:9px;font-weight:700;color:#c0396b">FAIL → N20 Human Handoff (escalate)</span>
+    </div>
+  </div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('N20 Human Handoff check receives both PASS and FAIL from N19 — PASS continues to N21, FAIL escalates to human officer')">
+  <div class="ni ic-handoff"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#fff" stroke-width="1.8"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N20</span> Human handoff check</div><div class="ns">Human Handoff · flag complex + escalate FAIL cases</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('N21 Output formatter produces Hindi and English JSON — what format does it structure the final plan in?')">
+  <div class="ni ic-output"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M8 10h8M8 14h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N21</span> Output formatter</div><div class="ns">Output Formatter · Hindi/English JSON</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+
+<div class="nb" onclick="sendPrompt('N22 Final output delivers — roadmap, rehab plan, or alt funding based on path taken')">
+  <div class="ni" style="background:#1a5276"><svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N22</span> Final output</div><div class="ns">Output · roadmap / rehab / alt funding</div></div>
+</div>
+<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">
+  <span style="font-size:9px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:1px solid var(--color-border-tertiary)">Borrower view</span>
+  <span style="font-size:9px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:1px solid var(--color-border-tertiary)">Loan Officer view</span>
+  <span style="font-size:9px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:1px solid var(--color-border-tertiary)">Compliance view</span>
+</div>
+</div>
+
+<div style="height:10px"></div>
+
+<!-- FALLBACK -->
+<div class="ph-box phF-c">
+<div style="text-align:center;font-size:10px;font-weight:700;letter-spacing:.08em;color:#e05a2b;padding:5px 0 8px;text-transform:uppercase">Fallback · API Failure Path (parallel)</div>
+<div class="nb" onclick="sendPrompt('N23 Global retry fallback triggers when N10 API fails — offline score and template, what does it output?')">
+  <div class="ni ic-retry"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8M20 12a8 8 0 01-8 8M4 12H2M20 12h2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 4l2-2-2-2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N23</span> Global retry / fallback</div><div class="ns">Retry/Fallback · offline score + template</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+<div class="nb" onclick="sendPrompt('N24 Fallback formatter Output Formatter — what degraded plan does it produce when APIs are down?')">
+  <div class="ni ic-output"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M8 10h8M8 14h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N24</span> Fallback formatter</div><div class="ns">Output Formatter · degraded plan</div></div>
+</div>
+<div class="arr"><div class="arr-line"></div></div>
+<div class="nb" onclick="sendPrompt('N25 Fallback output — what graceful degraded roadmap does it deliver to the borrower?')">
+  <div class="ni" style="background:#7d6608"><svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="nl"><span class="nn">N25</span> Fallback output</div><div class="ns">Output · graceful degraded roadmap</div></div>
+</div>
+</div>
+
+</div>

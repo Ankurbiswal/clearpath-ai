@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f5f5f2;font-family:Arial,sans-serif;padding:10px;}
+.wrap{width:100%;max-width:680px;margin:0 auto;position:relative;}
+
+.phase{border-radius:10px;padding:12px;margin-bottom:12px;}
+.ph1{background:#EBF5FF;border:1.5px dashed #80BFEE;}
+.ph2{background:#EDF9F2;border:1.5px dashed #70CCA0;}
+.ph3{background:#FFFBEE;border:1.5px dashed #F0C040;}
+.ph4{background:#EDF9F5;border:1.5px dashed #70CCAA;}
+.ph5{background:#F2F0FF;border:1.5px dashed #A090E0;}
+.phfb{background:#FFF0EE;border:1.5px dashed #F09080;}
+
+.ptitle{text-align:center;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;}
+.t-b{color:#1060B0;} .t-g{color:#106840;} .t-o{color:#A05800;} .t-r{color:#A01818;} .t-p{color:#4030A0;} .t-t{color:#106050;}
+
+/* Node */
+.nd{background:#fff;border:1.5px solid #DEDAD4;border-radius:8px;padding:7px 9px;display:flex;align-items:center;gap:8px;}
+.nd.red-border{border:2px solid #CC2828;}
+.ico{width:32px;height:32px;min-width:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:700;}
+.ic-gy{background:#7A7870;} .ic-pu{background:#6858C8;} .ic-gr{background:#4A8C1E;}
+.ic-or{background:#C87208;} .ic-bl{background:#2068B8;} .ic-te{background:#107858;}
+.ic-rd{background:#C02828;} .ic-db{background:#0F4898;} .ic-dg{background:#246018;}
+.ic-cr{background:#B03C1C;} .ic-pi{background:#A83060;}
+.ntitle{font-size:10.5px;font-weight:700;color:#181816;line-height:1.3;}
+.nsub{font-size:8.5px;color:#848280;line-height:1.3;margin-top:1px;}
+
+/* Arrow connectors */
+.arr{display:flex;justify-content:center;margin:0;}
+.arr-v{width:2px;background:#BBBBAA;margin:0 auto;}
+.arr-tip{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #BBBBAA;margin:0 auto;}
+.a12{height:12px;} .a16{height:16px;} .a20{height:20px;}
+
+/* Badge labels */
+.bdg{display:inline-block;font-size:8px;font-weight:600;padding:2px 6px;border-radius:9px;white-space:nowrap;}
+.bg{background:#E0F2E8;color:#186038;border:1px solid #80C898;}
+.bo{background:#FEF0D4;color:#805000;border:1px solid #EEBC50;}
+.br{background:#FCEAEA;color:#901818;border:1px solid #F09090;}
+.bb{background:#E0EEFF;color:#104898;border:1px solid #88BEFF;}
+.bt{background:#E0F4EC;color:#106048;border:1px solid #70C8A0;}
+.bgy{background:#F0EDE8;color:#484840;border:1px solid #C0BDB8;}
+
+.row{display:flex;gap:8px;width:100%;}
+.col{display:flex;flex-direction:column;align-items:center;flex:1;}
+
+/* Merge bar */
+.mbar{background:#E0F2E8;border:1px solid #80C898;border-radius:5px;padding:3px 8px;font-size:8px;color:#186038;text-align:center;font-weight:600;width:100%;}
+.rbar{background:#FCEAEA;border:1px solid #F09090;border-radius:5px;padding:3px 8px;font-size:8px;color:#901818;text-align:center;font-weight:600;}
+.ibar{background:#EEF0FF;border:1px solid #A8B0EE;border-radius:5px;padding:3px 8px;font-size:8px;color:#3830A0;text-align:center;font-weight:600;}
+
+/* SVG connector lines for complex routing */
+.connector-svg{width:100%;overflow:visible;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ════════ PHASE 1 ════════ -->
+<div class="phase ph1">
+  <div class="ptitle t-b">Phase 1 · Intake</div>
+  <div style="display:flex;flex-direction:column;align-items:center;">
+
+    <div class="nd" style="width:270px;">
+      <div class="ico ic-gy">→</div>
+      <div><div class="ntitle">N1 · Loan denial input</div><div class="nsub">Input · borrower profile + denial data</div></div>
+    </div>
+    <div class="arr-v a16"></div><div class="arr-tip"></div>
+
+    <div class="nd" style="width:270px;">
+      <div class="ico ic-pu" style="font-size:11px">&lt;/&gt;</div>
+      <div><div class="ntitle">N2 · XGBoost credit scorer</div><div class="nsub">Custom Code · score 0–850</div></div>
+    </div>
+    <div class="arr-v a16"></div><div class="arr-tip"></div>
+
+    <div class="nd" style="width:270px;">
+      <div class="ico ic-gr">✱</div>
+      <div><div class="ntitle">N3 · SHAP explainer</div><div class="nsub">Tools · top-5 factors + delta</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 2 ════════ -->
+<div class="phase ph2">
+  <div class="ptitle t-g">Phase 2 · Triage</div>
+
+  <!-- N3→N4 arrow from phase 1 -->
+  <div style="display:flex;flex-direction:column;align-items:center;">
+    <div class="nd" style="width:290px;">
+      <div class="ico ic-or">⚠</div>
+      <div><div class="ntitle">N4 · Borrower mode classifier</div><div class="nsub">Classifier/Router · 3 branches · gap&lt;50 | gap 50–100 | gap&gt;100</div></div>
+    </div>
+  </div>
+
+  <!-- Branch arrows from N4 -->
+  <svg width="100%" height="44" style="overflow:visible;display:block;margin:0;">
+    <!-- left arrow to N5 -->
+    <line x1="25%" y1="0" x2="25%" y2="30" stroke="#70CCA0" stroke-width="1.5"/>
+    <polygon points="calc(25% - 5),28 calc(25% + 5),28 25%,34" fill="#70CCA0"/>
+    <!-- center arrow -->
+    <line x1="50%" y1="0" x2="50%" y2="30" stroke="#C8A020" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <!-- right arrow to N18 -->
+    <line x1="80%" y1="0" x2="80%" y2="30" stroke="#CC2828" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <!-- Labels -->
+    <text x="25%" y="42" text-anchor="middle" font-size="8" fill="#186038" font-weight="600">gap &lt;50 → N5</text>
+    <text x="50%" y="42" text-anchor="middle" font-size="8" fill="#A05808" font-weight="600">gap 50–100 → N5</text>
+    <text x="80%" y="42" text-anchor="middle" font-size="8" fill="#901818" font-weight="600">gap &gt;100 → N18 BYPASS</text>
+  </svg>
+
+  <div class="row" style="align-items:flex-start;margin-top:4px;">
+    <!-- N5 col (left+center merge) -->
+    <div class="col" style="flex:1.3;">
+      <div class="nd" style="width:100%;">
+        <div class="ico ic-te" style="font-size:10px">▦</div>
+        <div><div class="ntitle">N5 · Memory / context</div><div class="nsub">Memory · score + mode + SHAP<br>Remediable + Partial only</div></div>
+      </div>
+      <div class="arr-v a12"></div><div class="arr-tip"></div>
+      <div style="font-size:8.5px;color:#186038;font-weight:700;margin-top:2px;">↓ enters Phase 3 ReAct Loop</div>
+    </div>
+    <!-- Bypass col -->
+    <div class="col" style="flex:0.8;padding-top:0;">
+      <div class="rbar" style="width:100%;font-size:7.5px;">PHASE 3B · REHAB BYPASS<br>gap &gt;100 skips ReAct → N18</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 3 + 3B ════════ -->
+<div style="display:flex;gap:8px;margin-bottom:12px;">
+
+  <!-- PHASE 3 -->
+  <div class="phase ph3" style="flex:1.6;padding:10px 8px;">
+    <div class="ptitle t-o" style="font-size:9px;">Phase 3 · ReAct Loop · Remediable + Partial</div>
+
+    <!-- N6 -->
+    <div class="nd">
+      <div class="ico ic-te" style="font-size:10px">▦</div>
+      <div><div class="ntitle">N6 · ReAct prompt template</div><div class="nsub">Prompt Template · Thought/Action/Observe</div></div>
+    </div>
+    <div class="arr-v a14" style="height:14px;"></div><div class="arr-tip"></div>
+
+    <!-- N7 -->
+    <div class="nd">
+      <div class="ico ic-pu" style="font-size:12px">◉</div>
+      <div><div class="ntitle">N7 · LLM reasoning engine</div><div class="nsub">LLM Step · selects tool + confidence</div></div>
+    </div>
+    <div class="arr-v a14" style="height:14px;"></div><div class="arr-tip"></div>
+
+    <!-- N8 -->
+    <div class="nd red-border">
+      <div class="ico ic-rd" style="font-size:12px">⏱</div>
+      <div><div class="ntitle">N8 · Confidence gate</div><div class="nsub">Condition/Branch · conf ≥ 0.7?<br>HIGH → skip tools | LOW → simulate</div></div>
+    </div>
+
+    <!-- N8 branch arrows -->
+    <svg width="100%" height="38" style="overflow:visible;display:block;">
+      <line x1="20%" y1="0" x2="20%" y2="24" stroke="#CC2828" stroke-width="1.5"/>
+      <polygon points="calc(20%-4),22 calc(20%+4),22 20%,28" fill="#CC2828"/>
+      <line x1="78%" y1="0" x2="78%" y2="14" stroke="#186038" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <text x="20%" y="36" text-anchor="middle" font-size="7.5" fill="#901818" font-weight="600">LOW &lt;0.7 → N9</text>
+      <text x="78%" y="22" text-anchor="middle" font-size="7.5" fill="#186038" font-weight="600">HIGH ≥0.7 → skip to N11</text>
+    </svg>
+
+    <!-- N9 -->
+    <div class="nd">
+      <div class="ico ic-te" style="font-size:10px">▣</div>
+      <div><div class="ntitle">N9 · Simulation tool executor</div><div class="nsub">Custom Code · 1 of 8 sim tools · LOW CONF path</div></div>
+    </div>
+    <div class="arr-v a14" style="height:14px;"></div><div class="arr-tip"></div>
+
+    <!-- N10 -->
+    <div class="nd">
+      <div class="ico ic-gy" style="font-size:12px">◎</div>
+      <div><div class="ntitle">N10 · Tool retry / fallback</div><div class="nsub">Retry/Fallback · 3 tries then estimate</div></div>
+    </div>
+
+    <!-- N10 outputs -->
+    <div style="display:flex;gap:5px;margin:5px 0;flex-wrap:wrap;">
+      <span class="bdg br">API fail → N23 ↓</span>
+      <span class="bdg bg">success → N11</span>
+    </div>
+    <div class="ibar" style="margin-bottom:5px;font-size:7.5px;">↑ HIGH CONF path from N8 also joins N11</div>
+
+    <!-- N11 -->
+    <div class="nd red-border">
+      <div class="ico ic-rd" style="font-size:12px">⏱</div>
+      <div><div class="ntitle">N11 · Score projection check</div><div class="nsub">Evaluator/Guardrail · score ≥ 650?</div></div>
+    </div>
+
+    <!-- N11 branch arrows -->
+    <svg width="100%" height="38" style="overflow:visible;display:block;">
+      <line x1="20%" y1="0" x2="20%" y2="24" stroke="#CC2828" stroke-width="1.5"/>
+      <polygon points="calc(20%-4),22 calc(20%+4),22 20%,28" fill="#CC2828"/>
+      <line x1="78%" y1="0" x2="78%" y2="24" stroke="#186038" stroke-width="1.5"/>
+      <polygon points="calc(78%-4),22 calc(78%+4),22 78%,28" fill="#186038"/>
+      <text x="20%" y="36" text-anchor="middle" font-size="7.5" fill="#901818" font-weight="600">score &lt;650 → N12</text>
+      <text x="78%" y="36" text-anchor="middle" font-size="7.5" fill="#186038" font-weight="600">score ≥650 → N13</text>
+    </svg>
+
+    <!-- N12 -->
+    <div class="nd">
+      <div class="ico ic-gr" style="font-size:14px">↺</div>
+      <div><div class="ntitle">N12 · ReAct loop controller</div><div class="nsub">Loop · max 5 iters<br>iter&lt;5 → back to N6 | iter=5 → N13</div></div>
+    </div>
+    <div style="display:flex;gap:5px;margin:5px 0;flex-wrap:wrap;">
+      <span class="bdg bo">iter &lt;5 → back to N6 ↑</span>
+      <span class="bdg bg">iter=5 → N13 ↓</span>
+    </div>
+
+    <!-- Loop back arrow visual -->
+    <svg width="100%" height="28" style="overflow:visible;display:block;">
+      <path d="M 15 0 L 15 14 L 5 14 L 5 -420 L 15 -420" stroke="#C87208" stroke-width="1.5" stroke-dasharray="5,3" fill="none"/>
+      <polygon points="11,-422 19,-422 15,-416" fill="#C87208"/>
+    </svg>
+    <div class="ibar" style="font-size:7.5px;margin-top:-10px;">↩ iter &lt;5 loops back to N6</div>
+
+  </div>
+
+  <!-- PHASE 3B -->
+  <div class="phase" style="flex:1;padding:10px 8px;background:#FFF4F4;border:1.5px dashed #F09090;border-radius:10px;">
+    <div class="ptitle t-r" style="font-size:9px;">Phase 3B · Rehab Bypass<br><span style="font-weight:400;color:#888;font-size:8px;">gap &gt;100 skips ReAct</span></div>
+
+    <div class="nd">
+      <div class="ico ic-db" style="font-size:11px">👤</div>
+      <div><div class="ntitle">N18 · Scheme knowledge</div><div class="nsub">Knowledge Retrieval<br>RBI / PMMY / MUDRA</div></div>
+    </div>
+    <div class="arr-v a16" style="height:16px;"></div><div class="arr-tip"></div>
+
+    <div class="nd">
+      <div class="ico ic-pu" style="font-size:11px">&lt;/&gt;</div>
+      <div><div class="ntitle">N16 · Alt funding match</div><div class="nsub">Custom Code<br>matches schemes to borrower</div></div>
+    </div>
+    <div class="arr-v a16" style="height:16px;"></div><div class="arr-tip"></div>
+
+    <div class="nd">
+      <div class="ico ic-te" style="font-size:12px">◉</div>
+      <div><div class="ntitle">N15 · Rehab plan LLM</div><div class="nsub">LLM Step · generates rehab plan<br>→ joins N17 plan merge ↓</div></div>
+    </div>
+
+    <div class="rbar" style="margin-top:6px;font-size:7.5px;">rehab plan → N17 ↓</div>
+
+    <!-- Dashed arrow going down to N17 -->
+    <svg width="100%" height="30" style="overflow:visible;display:block;">
+      <line x1="50%" y1="0" x2="50%" y2="20" stroke="#CC2828" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <polygon points="calc(50%-4),18 calc(50%+4),18 50%,24" fill="#CC2828"/>
+    </svg>
+  </div>
+
+</div>
+
+<!-- ════════ PHASE 4 ════════ -->
+<div class="phase ph4">
+  <div class="ptitle t-t">Phase 4 · Output Routing — N13 Router</div>
+
+  <div style="display:flex;flex-direction:column;align-items:center;">
+    <div class="nd" style="width:290px;">
+      <div class="ico ic-or">⚠</div>
+      <div><div class="ntitle">N13 · Outcome path router</div><div class="nsub">Classifier/Router · 3 output branches<br>Path found | Partial | No path</div></div>
+    </div>
+  </div>
+
+  <!-- N13 3-way arrows -->
+  <svg width="100%" height="42" style="overflow:visible;display:block;margin:2px 0;">
+    <line x1="18%" y1="0" x2="18%" y2="28" stroke="#186038" stroke-width="1.5"/>
+    <polygon points="calc(18%-4),26 calc(18%+4),26 18%,32" fill="#186038"/>
+    <line x1="50%" y1="0" x2="50%" y2="28" stroke="#C87208" stroke-width="1.5"/>
+    <polygon points="calc(50%-4),26 calc(50%+4),26 50%,32" fill="#C87208"/>
+    <line x1="82%" y1="0" x2="82%" y2="28" stroke="#CC2828" stroke-width="1.5"/>
+    <polygon points="calc(82%-4),26 calc(82%+4),26 82%,32" fill="#CC2828"/>
+    <text x="18%" y="40" text-anchor="middle" font-size="8" fill="#186038" font-weight="600">Path found → N14</text>
+    <text x="50%" y="40" text-anchor="middle" font-size="8" fill="#A05800" font-weight="600">Partial → N15</text>
+    <text x="82%" y="40" text-anchor="middle" font-size="8" fill="#901818" font-weight="600">No path → N16</text>
+  </svg>
+
+  <div class="row" style="align-items:flex-start;">
+    <div class="col">
+      <div class="nd" style="width:100%;">
+        <div class="ico ic-bl" style="font-size:12px">◉</div>
+        <div><div class="ntitle">N14 · Roadmap LLM</div><div class="nsub">LLM Step · path found branch</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="nd" style="width:100%;">
+        <div class="ico ic-bl" style="font-size:12px">◉</div>
+        <div><div class="ntitle">N15 · Rehab plan LLM</div><div class="nsub">LLM Step · partial branch</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="nd" style="width:100%;">
+        <div class="ico ic-pu" style="font-size:11px">&lt;/&gt;</div>
+        <div><div class="ntitle">N16 · Alt funding</div><div class="nsub">Custom Code · no path branch</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- All merge into N17 -->
+  <svg width="100%" height="24" style="display:block;margin:4px 0;">
+    <line x1="18%" y1="0" x2="18%" y2="12" stroke="#186038" stroke-width="1.5"/>
+    <line x1="50%" y1="0" x2="50%" y2="12" stroke="#C87208" stroke-width="1.5"/>
+    <line x1="82%" y1="0" x2="82%" y2="12" stroke="#CC2828" stroke-width="1.5"/>
+    <line x1="18%" y1="12" x2="82%" y2="12" stroke="#888" stroke-width="1.5"/>
+    <line x1="50%" y1="12" x2="50%" y2="22" stroke="#888" stroke-width="1.5"/>
+    <polygon points="46%,20 54%,20 50%,24" fill="#888"/>
+  </svg>
+  <div class="mbar" style="width:80%;margin:0 auto;">All paths + Rehab (N15 3B) → N17 Plan merge</div>
+  <div class="arr-v a16" style="height:16px;"></div><div class="arr-tip"></div>
+
+  <div style="display:flex;flex-direction:column;align-items:center;">
+    <div class="nd" style="width:290px;">
+      <div class="ico ic-dg" style="font-size:14px">≡</div>
+      <div><div class="ntitle">N17 · Plan merge</div><div class="nsub">Merge/Join · unify plan + context · all paths including rehab</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 5 ════════ -->
+<div class="phase ph5">
+  <div class="ptitle t-p">Phase 5 · Quality + Delivery</div>
+  <div style="display:flex;flex-direction:column;align-items:center;">
+
+    <div class="nd red-border" style="width:290px;">
+      <div class="ico ic-rd" style="font-size:12px">⏱</div>
+      <div><div class="ntitle">N19 · Output guardrail</div><div class="nsub">Evaluator/Guardrail · feasibility check<br>PASS → N20 | FAIL → N20 escalate</div></div>
+    </div>
+
+    <!-- N19 branches -->
+    <svg width="290px" height="38" style="display:block;">
+      <line x1="30%" y1="0" x2="30%" y2="24" stroke="#186038" stroke-width="1.5"/>
+      <polygon points="calc(30%-4),22 calc(30%+4),22 30%,28" fill="#186038"/>
+      <line x1="70%" y1="0" x2="70%" y2="24" stroke="#CC2828" stroke-width="1.5"/>
+      <polygon points="calc(70%-4),22 calc(70%+4),22 70%,28" fill="#CC2828"/>
+      <text x="30%" y="36" text-anchor="middle" font-size="8" fill="#186038" font-weight="600">PASS → N20</text>
+      <text x="70%" y="36" text-anchor="middle" font-size="8" fill="#901818" font-weight="600">FAIL → N20 escalate</text>
+    </svg>
+
+    <div class="nd" style="width:290px;">
+      <div class="ico ic-cr" style="font-size:13px">👤</div>
+      <div><div class="ntitle">N20 · Human handoff check</div><div class="nsub">Human Handoff · flag + escalate FAIL</div></div>
+    </div>
+    <div class="arr-v a16" style="height:16px;"></div><div class="arr-tip"></div>
+
+    <div class="nd" style="width:290px;">
+      <div class="ico ic-dg" style="font-size:13px">≡</div>
+      <div><div class="ntitle">N21 · Output formatter</div><div class="nsub">Output Formatter · Hindi/English JSON</div></div>
+    </div>
+    <div class="arr-v a16" style="height:16px;"></div><div class="arr-tip"></div>
+
+    <div class="nd" style="width:290px;">
+      <div class="ico ic-gy">→</div>
+      <div><div class="ntitle">N22 · Final output</div><div class="nsub">Output · borrower view + officer view<br>roadmap + denial letter</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════ FALLBACK ════════ -->
+<div class="phase phfb">
+  <div class="ptitle t-r">Fallback · API Failure Path (Parallel)</div>
+  <div class="rbar" style="width:80%;margin:0 auto 10px;font-size:8px;">← API fail arrow from N10 enters here</div>
+  <div style="display:flex;flex-direction:column;align-items:center;">
+
+    <div class="nd" style="width:290px;">
+      <div class="ico ic-gy" style="font-size:12px">◎</div>
+      <div><div class="ntitle">N23 · Global retry / fallback</div><div class="nsub">Retry/Fallback · offline score + template</div></div>
+    </div>
+    <div class="arr-v a16" style="height:16px;"></div><div class="arr-tip"></div>
+
+    <div class="nd" style="width:290px;">
+      <div class="ico ic-dg" style="font-size:13px">≡</div>
+      <div><div class="ntitle">N24 · Fallback formatter</div><div class="nsub">Output Formatter · degraded plan</div></div>
+    </div>
+    <div class="arr-v a16" style="height:16px;"></div><div class="arr-tip"></div>
+
+    <div class="nd" style="width:290px;">
+      <div class="ico ic-gr">→</div>
+      <div><div class="ntitle">N25 · Fallback output</div><div class="nsub">Output · graceful degraded roadmap</div></div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,486 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff}
+.canvas{background:#fff;border:1px solid #ddd;border-radius:8px;font-family:sans-serif;padding:16px;position:relative}
+.phase-band{border:1.5px dashed;border-radius:8px;padding:8px 8px 10px;margin-bottom:4px}
+.p1{border-color:#B5D4F4;background:#f7fbff}
+.p2{border-color:#C0DD97;background:#f7fdf2}
+.p3{border-color:#FAC775;background:#fffaf2}
+.p4{border-color:#9FE1CB;background:#f2fcf8}
+.p5{border-color:#CECBF6;background:#f8f7ff}
+.pfb{border-color:#F7C1C1;background:#fff5f5}
+.plabel{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-align:center;color:#555;margin-bottom:6px}
+
+.node{display:inline-flex;flex-direction:column;align-items:center;width:124px}
+.icon{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:2px;flex-shrink:0}
+.nt{font-size:9px;font-weight:700;color:#111;text-align:center;line-height:1.25}
+.ns{font-size:7.5px;color:#777;text-align:center;line-height:1.2;margin-top:1px}
+
+.ic-gray{background:#3a3a3a}.ic-purple{background:#7C3AED}.ic-teal{background:#059669}
+.ic-orange{background:#F59E0B}.ic-blue{background:#2563EB}.ic-red{background:#DC2626}
+.ic-dkgray{background:#374151}.ic-green{background:#16A34A}.ic-slate{background:#475569}
+.ic-maroon{background:#991B1B}.ic-indigo{background:#4338CA}.ic-olive{background:#65a30d}
+
+/* layout helpers */
+.col{display:flex;flex-direction:column;align-items:center}
+.row{display:flex;flex-direction:row;align-items:flex-start;justify-content:center}
+
+/* arrows */
+svg.arr{overflow:visible;display:block}
+</style>
+
+<div class="canvas">
+
+<!-- score -->
+<div style="background:#EAF3DE;border:1.5px solid #639922;border-radius:6px;font-size:11px;font-weight:700;color:#173404;padding:3px 10px;float:right">100/100</div>
+<div style="clear:both;height:2px"></div>
+
+<!-- ============================================================
+     MAIN FLOW — one big SVG with all nodes and arrows
+     Canvas: 660 wide
+     ============================================================ -->
+<svg class="arr" width="100%" viewBox="0 0 660 2680" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- generic gray arrow -->
+  <marker id="ag" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#999" stroke-width="1.2"/></marker>
+  <!-- green arrow -->
+  <marker id="aG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#059669" stroke-width="1.2"/></marker>
+  <!-- red arrow -->
+  <marker id="aR" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#DC2626" stroke-width="1.2"/></marker>
+  <!-- amber arrow -->
+  <marker id="aA" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#D97706" stroke-width="1.2"/></marker>
+  <!-- blue arrow -->
+  <marker id="aB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#2563EB" stroke-width="1.2"/></marker>
+</defs>
+
+<!-- ===== PHASE BANDS ===== -->
+<!-- P1 Intake y=10..230 -->
+<rect x="8" y="10" width="644" height="215" rx="8" fill="#f7fbff" stroke="#B5D4F4" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="330" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#1e5fa5" letter-spacing="1">PHASE 1 · INTAKE</text>
+
+<!-- P2 Triage y=240..430 -->
+<rect x="8" y="238" width="644" height="185" rx="8" fill="#f7fdf2" stroke="#C0DD97" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="330" y="254" text-anchor="middle" font-size="9" font-weight="700" fill="#3B6D11" letter-spacing="1">PHASE 2 · TRIAGE</text>
+
+<!-- P3 ReAct y=435..1080 -->
+<rect x="8" y="433" width="644" height="650" rx="8" fill="#fffaf2" stroke="#FAC775" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="330" y="449" text-anchor="middle" font-size="9" font-weight="700" fill="#854F0B" letter-spacing="1">PHASE 3 · REACT LOOP — REMEDIABLE + PARTIAL ONLY</text>
+<!-- inner loop dashed box -->
+<rect x="20" y="455" width="430" height="615" rx="6" fill="none" stroke="#FAC775" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+<!-- P3B Rehab bypass column y=435..1080 -->
+<rect x="464" y="455" width="180" height="615" rx="6" fill="#fff8f5" stroke="#F0997B" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="554" y="470" text-anchor="middle" font-size="8" font-weight="700" fill="#993C1D" letter-spacing=".5">PHASE 3B · REHAB BYPASS</text>
+<text x="554" y="481" text-anchor="middle" font-size="7.5" fill="#993C1D">gap &gt;100 — skips ReAct</text>
+
+<!-- P4 Output Routing y=1095..1310 -->
+<rect x="8" y="1093" width="644" height="215" rx="8" fill="#f2fcf8" stroke="#9FE1CB" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="330" y="1109" text-anchor="middle" font-size="9" font-weight="700" fill="#0F6E56" letter-spacing="1">PHASE 4 · OUTPUT ROUTING — N13 ROUTER</text>
+
+<!-- P5 Quality y=1320..1570 -->
+<rect x="8" y="1318" width="644" height="250" rx="8" fill="#f8f7ff" stroke="#CECBF6" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="330" y="1334" text-anchor="middle" font-size="9" font-weight="700" fill="#3C3489" letter-spacing="1">PHASE 5 · QUALITY + DELIVERY</text>
+
+<!-- Fallback y=1585..1750 -->
+<rect x="8" y="1583" width="644" height="165" rx="8" fill="#fff5f5" stroke="#F7C1C1" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="330" y="1599" text-anchor="middle" font-size="9" font-weight="700" fill="#A32D2D" letter-spacing="1">FALLBACK · API FAILURE PATH (PARALLEL)</text>
+
+<!-- ===== NODES ===== -->
+<!-- helper: node box = rx8 rect + icon rect + texts -->
+
+<!-- N1 y=35 cx=330 -->
+<rect x="238" y="34" width="184" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="244" y="40" width="32" height="32" rx="6" fill="#3a3a3a"/>
+<path d="M252 56h16M262 50l6 6-6 6" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="283" y="52" font-size="9" font-weight="700" fill="#111">N1 · Loan denial input</text>
+<text x="283" y="64" font-size="7.5" fill="#777">Input · borrower profile + denial</text>
+<text x="283" y="75" font-size="7" fill="#aaa">borrower profile + denial data</text>
+
+<!-- arrow N1→N2 -->
+<line x1="330" y1="86" x2="330" y2="104" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N2 y=105 -->
+<rect x="238" y="105" width="184" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="244" y="111" width="32" height="32" rx="6" fill="#7C3AED"/>
+<path d="M252 122l-4 5 4 5M264 122l4 5-4 5M261 119l-4 14" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="283" y="123" font-size="9" font-weight="700" fill="#111">N2 · XGBoost credit scorer</text>
+<text x="283" y="135" font-size="7.5" fill="#777">Custom Code · score 0–850</text>
+
+<!-- arrow N2→N3 -->
+<line x1="330" y1="157" x2="330" y2="175" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N3 y=176 -->
+<rect x="238" y="175" width="184" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="244" y="181" width="32" height="32" rx="6" fill="#059669"/>
+<circle cx="260" cy="197" r="5" stroke="white" stroke-width="1.4" fill="none"/>
+<path d="M260 188v3M260 203v3M251 197h3M266 197h3" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="283" y="193" font-size="9" font-weight="700" fill="#111">N3 · SHAP explainer</text>
+<text x="283" y="205" font-size="7.5" fill="#777">Tools · top-5 factors + delta</text>
+
+<!-- arrow N3→N4 -->
+<line x1="330" y1="227" x2="330" y2="260" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N4 y=261 -->
+<rect x="218" y="260" width="224" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="224" y="266" width="32" height="32" rx="6" fill="#F59E0B"/>
+<path d="M240 270l7 14h-14l7-14z" stroke="white" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<path d="M240 277v5M240 284v1.5" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="263" y="278" font-size="9" font-weight="700" fill="#111">N4 · Borrower mode classifier</text>
+<text x="263" y="290" font-size="7.5" fill="#777">Classifier/Router · 3 branches</text>
+<text x="263" y="301" font-size="7" fill="#aaa">gap&lt;50 | gap 50–100 | gap&gt;100</text>
+
+<!-- N4 three branch lines -->
+<!-- left: gap<50 → N5 -->
+<path d="M280 312 L200 312 L200 368" stroke="#059669" stroke-width="1.3" fill="none" marker-end="url(#aG)"/>
+<rect x="140" y="305" width="72" height="14" rx="3" fill="#E1F5EE"/>
+<text x="176" y="315" text-anchor="middle" font-size="7.5" fill="#0F6E56" font-weight="600">gap &lt;50 → N5</text>
+
+<!-- center: gap 50-100 → N5 -->
+<line x1="330" y1="312" x2="330" y2="368" stroke="#D97706" stroke-width="1.3" fill="none" marker-end="url(#aA)"/>
+<rect x="282" y="318" width="96" height="14" rx="3" fill="#FAEEDA"/>
+<text x="330" y="328" text-anchor="middle" font-size="7.5" fill="#854F0B" font-weight="600">gap 50–100 → N5</text>
+
+<!-- right: gap>100 → N18 BYPASS -->
+<path d="M440 312 L510 312 L510 495" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#aR)"/>
+<rect x="446" y="305" width="106" height="14" rx="3" fill="#FCEBEB"/>
+<text x="499" y="315" text-anchor="middle" font-size="7.5" fill="#A32D2D" font-weight="600">gap &gt;100 → N18 BYPASS</text>
+
+<!-- N5 y=369 -->
+<rect x="130" y="368" width="184" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="136" y="374" width="32" height="32" rx="6" fill="#059669"/>
+<rect x="141" y="379" width="22" height="16" rx="2" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M144 392v5M148 392v3" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="175" y="386" font-size="9" font-weight="700" fill="#111">N5 · Memory / context</text>
+<text x="175" y="398" font-size="7.5" fill="#777">Memory · score + mode + SHAP</text>
+<text x="175" y="409" font-size="7" fill="#aaa">Remediable + Partial only</text>
+
+<!-- arrow N5→N6 -->
+<line x1="222" y1="420" x2="222" y2="460" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- ===== PHASE 3 REACT LOOP ===== -->
+
+<!-- N6 y=461 -->
+<rect x="30" y="460" width="184" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="36" y="466" width="32" height="32" rx="6" fill="#2563EB"/>
+<rect x="41" y="471" width="22" height="16" rx="2" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M44 479h14M44 484h9" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="75" y="478" font-size="9" font-weight="700" fill="#111">N6 · ReAct prompt template</text>
+<text x="75" y="490" font-size="7.5" fill="#777">Prompt Template</text>
+<text x="75" y="501" font-size="7" fill="#aaa">Thought / Action / Observe</text>
+
+<!-- arrow N6→N7 -->
+<line x1="122" y1="512" x2="122" y2="530" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N7 y=531 -->
+<rect x="30" y="530" width="184" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="36" y="536" width="32" height="32" rx="6" fill="#7C3AED"/>
+<circle cx="52" cy="549" r="6" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M49 546c0-1.7 1.3-3 3-3s3 1.3 3 3c0 1.3-.8 2.4-2 2.8V551" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<circle cx="52" cy="554" r=".8" fill="white"/>
+<text x="75" y="548" font-size="9" font-weight="700" fill="#111">N7 · LLM reasoning engine</text>
+<text x="75" y="560" font-size="7.5" fill="#777">LLM Step · selects tool + confidence</text>
+
+<!-- arrow N7→N8 -->
+<line x1="122" y1="582" x2="122" y2="600" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N8 y=601 -->
+<rect x="30" y="600" width="184" height="52" rx="7" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<rect x="36" y="606" width="32" height="32" rx="6" fill="#DC2626"/>
+<circle cx="52" cy="619" r="6" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M52 614v5l3 2" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="75" y="616" font-size="9" font-weight="700" fill="#111">N8 · Confidence gate</text>
+<text x="75" y="628" font-size="7.5" fill="#555">Condition/Branch · conf ≥ 0.7?</text>
+<text x="75" y="640" font-size="7" fill="#aaa">HIGH → skip tools | LOW → simulate</text>
+
+<!-- N8 LOW branch left → N9 -->
+<path d="M30 626 L8 626 L8 680" stroke="#DC2626" stroke-width="1.3" fill="none"/>
+<rect x="9" y="628" width="58" height="13" rx="3" fill="#FCEBEB"/>
+<text x="38" y="638" text-anchor="middle" font-size="7.5" fill="#A32D2D" font-weight="600">LOW &lt;0.7 → N9</text>
+<line x1="8" y1="680" x2="30" y2="680" stroke="#DC2626" stroke-width="1.3" fill="none" marker-end="url(#aR)"/>
+
+<!-- N8 HIGH → jumps to N11 join bar -->
+<path d="M214 626 L390 626 L390 760" stroke="#059669" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#aG)"/>
+<rect x="230" y="618" width="120" height="13" rx="3" fill="#E1F5EE"/>
+<text x="290" y="628" text-anchor="middle" font-size="7.5" fill="#0F6E56" font-weight="600">HIGH ≥0.7 → skip to N11</text>
+
+<!-- N9 y=668 -->
+<rect x="30" y="668" width="184" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="36" y="674" width="32" height="32" rx="6" fill="#7C3AED"/>
+<rect x="41" y="679" width="22" height="16" rx="2" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M44 685h14M44 689h9M44 693h6" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="75" y="685" font-size="9" font-weight="700" fill="#111">N9 · Simulation tool executor</text>
+<text x="75" y="697" font-size="7.5" fill="#777">Custom Code · 1 of 8 sim tools</text>
+<text x="75" y="708" font-size="7" fill="#aaa">LOW CONF path only</text>
+
+<!-- arrow N9→N10 -->
+<line x1="122" y1="720" x2="122" y2="738" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N10 y=739 -->
+<rect x="30" y="738" width="184" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="36" y="744" width="32" height="32" rx="6" fill="#374151"/>
+<path d="M46 751c-2 2-3 4.5-3 7.5s1 5.5 3 7.5M58 751c2 2 3 4.5 3 7.5s-1 5.5-3 7.5" stroke="white" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<circle cx="52" cy="758.5" r="3" stroke="white" stroke-width="1.2" fill="none"/>
+<text x="75" y="756" font-size="9" font-weight="700" fill="#111">N10 · Tool retry / fallback</text>
+<text x="75" y="768" font-size="7.5" fill="#777">Retry/Fallback · 3 tries then estimate</text>
+
+<!-- N10 self-loop retry arrow -->
+<path d="M30 758 Q10 758 10 770 Q10 782 30 782" stroke="#D97706" stroke-width="1.3" fill="none" marker-end="url(#aA)"/>
+<rect x="1" y="763" width="22" height="22" rx="3" fill="#FAEEDA"/>
+<text x="12" y="772" text-anchor="middle" font-size="6.5" fill="#854F0B" font-weight="700">retry</text>
+<text x="12" y="781" text-anchor="middle" font-size="6.5" fill="#854F0B" font-weight="700">×3</text>
+
+<!-- N10 success → N11 -->
+<path d="M214 758 L390 758 L390 762" stroke="#059669" stroke-width="1.3" fill="none" marker-end="url(#aG)"/>
+<rect x="218" y="748" width="90" height="13" rx="3" fill="#E1F5EE"/>
+<text x="263" y="758" text-anchor="middle" font-size="7.5" fill="#0F6E56" font-weight="600">success → N11</text>
+
+<!-- N10 API fail → N23 (long path right side) -->
+<path d="M214 775 L630 775 L630 1610" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="5 3" fill="none" marker-end="url(#aR)"/>
+<rect x="218" y="767" width="90" height="13" rx="3" fill="#FCEBEB"/>
+<text x="263" y="777" text-anchor="middle" font-size="7.5" fill="#A32D2D" font-weight="600">API fail → N23</text>
+
+<!-- HIGH CONF + SUCCESS join bar -->
+<rect x="330" y="755" width="120" height="13" rx="3" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.8"/>
+<text x="390" y="765" text-anchor="middle" font-size="7.5" fill="#0F6E56" font-weight="600">↑ HIGH CONF + success join here</text>
+
+<!-- arrow join→N11 -->
+<line x1="390" y1="768" x2="390" y2="787" stroke="#059669" stroke-width="1.3" marker-end="url(#aG)"/>
+
+<!-- N11 y=788 -->
+<rect x="300" y="787" width="184" height="52" rx="7" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<rect x="306" y="793" width="32" height="32" rx="6" fill="#DC2626"/>
+<circle cx="322" cy="806" r="6" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M322 802v5M322 809v1.5" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="345" y="803" font-size="9" font-weight="700" fill="#111">N11 · Score projection check</text>
+<text x="345" y="815" font-size="7.5" fill="#555">Evaluator/Guardrail · score ≥ 650?</text>
+
+<!-- N11 score<650 → N12 -->
+<line x1="390" y1="839" x2="390" y2="858" stroke="#DC2626" stroke-width="1.3" marker-end="url(#aR)"/>
+<rect x="350" y="841" width="76" height="13" rx="3" fill="#FCEBEB"/>
+<text x="388" y="851" text-anchor="middle" font-size="7.5" fill="#A32D2D" font-weight="600">score &lt;650 → N12</text>
+
+<!-- N11 score>=650 → N13 (right exit) -->
+<path d="M484 813 L560 813 L560 1118" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#aG)"/>
+<rect x="490" y="806" width="90" height="13" rx="3" fill="#E1F5EE"/>
+<text x="535" y="816" text-anchor="middle" font-size="7.5" fill="#0F6E56" font-weight="600">score ≥650 → N13</text>
+
+<!-- N12 y=859 -->
+<rect x="300" y="858" width="184" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="306" y="864" width="32" height="32" rx="6" fill="#059669"/>
+<path d="M312 874h9M318 870l4 4-4 4" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M322 876l-3 5 3 5" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="345" y="874" font-size="9" font-weight="700" fill="#111">N12 · ReAct loop controller</text>
+<text x="345" y="886" font-size="7.5" fill="#777">Loop · max 5 iters</text>
+<text x="345" y="897" font-size="7" fill="#aaa">iter&lt;5 → back to N6 | iter=5 → N13</text>
+
+<!-- N12 loop back → N6 (LEFT side big curve) -->
+<path d="M300 884 L16 884 L16 486 L30 486" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6 3" fill="none" marker-end="url(#aA)"/>
+<rect x="30" y="872" width="90" height="13" rx="3" fill="#FAEEDA" stroke="#EF9F27" stroke-width="0.8"/>
+<text x="75" y="882" text-anchor="middle" font-size="7.5" fill="#854F0B" font-weight="700">iter &lt;5 → back to N6</text>
+
+<!-- N12 iter=5 → N13 -->
+<path d="M390 910 L390 940 L330 940 L330 1118" stroke="#059669" stroke-width="1.3" fill="none" marker-end="url(#aG)"/>
+<rect x="352" y="912" width="76" height="13" rx="3" fill="#E1F5EE"/>
+<text x="390" y="922" text-anchor="middle" font-size="7.5" fill="#0F6E56" font-weight="600">iter=5 → N13</text>
+
+<!-- ===== PHASE 3B REHAB ===== -->
+
+<!-- N18 y=496 cx=554 -->
+<rect x="470" y="495" width="168" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="476" y="501" width="32" height="32" rx="6" fill="#4338CA"/>
+<circle cx="492" cy="514" r="5" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M486 527c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="white" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<text x="515" y="511" font-size="9" font-weight="700" fill="#111">N18 · Scheme knowledge</text>
+<text x="515" y="523" font-size="7.5" fill="#777">Knowledge Retrieval</text>
+<text x="515" y="534" font-size="7" fill="#aaa">RBI / PMMY / MUDRA</text>
+
+<!-- arrow N18→N16 -->
+<line x1="554" y1="547" x2="554" y2="567" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N16(3B) y=568 -->
+<rect x="470" y="567" width="168" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="476" y="573" width="32" height="32" rx="6" fill="#7C3AED"/>
+<path d="M484 584l-4 5 4 5M496 584l4 5-4 5M493 581l-4 14" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="515" y="583" font-size="9" font-weight="700" fill="#111">N16 · Alt funding match</text>
+<text x="515" y="595" font-size="7.5" fill="#777">Custom Code</text>
+<text x="515" y="606" font-size="7" fill="#aaa">matches schemes to borrower</text>
+
+<!-- arrow N16→N15 -->
+<line x1="554" y1="619" x2="554" y2="639" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N15(3B) y=640 -->
+<rect x="470" y="639" width="168" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="476" y="645" width="32" height="32" rx="6" fill="#2563EB"/>
+<circle cx="492" cy="658" r="6" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M489 655c0-1.7 1.3-3 3-3s3 1.3 3 3c0 1.3-.8 2.4-2 2.8V663" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<circle cx="492" cy="667" r=".8" fill="white"/>
+<text x="515" y="655" font-size="9" font-weight="700" fill="#111">N15 · Rehab plan LLM</text>
+<text x="515" y="667" font-size="7.5" fill="#777">LLM Step · generates rehab plan</text>
+<text x="515" y="678" font-size="7" fill="#aaa">→ joins N17 plan merge</text>
+
+<!-- N15(3B) → N17 long arrow down-left -->
+<path d="M554 691 L554 1005 L484 1005 L484 1125 L446 1125" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="5 3" fill="none" marker-end="url(#aB)"/>
+<rect x="558" y="820" width="60" height="20" rx="3" fill="#E6F1FB"/>
+<text x="588" y="828" text-anchor="middle" font-size="7" fill="#185FA5" font-weight="600">rehab plan</text>
+<text x="588" y="837" text-anchor="middle" font-size="7" fill="#185FA5" font-weight="600">→ N17</text>
+
+<!-- ===== PHASE 4 OUTPUT ROUTING ===== -->
+
+<!-- N13 y=1118 cx=330 -->
+<rect x="220" y="1117" width="220" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="226" y="1123" width="32" height="32" rx="6" fill="#F59E0B"/>
+<path d="M242 1127l7 14h-14l7-14z" stroke="white" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<path d="M242 1134v5M242 1141v1.5" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="265" y="1134" font-size="9" font-weight="700" fill="#111">N13 · Outcome path router</text>
+<text x="265" y="1146" font-size="7.5" fill="#777">Classifier/Router · 3 output branches</text>
+<text x="265" y="1157" font-size="7" fill="#aaa">Path found | Partial | No path</text>
+
+<!-- N13 → N14 path found -->
+<path d="M280 1169 L130 1169 L130 1207" stroke="#059669" stroke-width="1.3" fill="none" marker-end="url(#aG)"/>
+<rect x="148" y="1161" width="90" height="13" rx="3" fill="#E1F5EE"/>
+<text x="193" y="1171" text-anchor="middle" font-size="7.5" fill="#0F6E56" font-weight="600">Path found → N14</text>
+
+<!-- N13 → N15(P4) partial -->
+<path d="M330 1169 L330 1207" stroke="#D97706" stroke-width="1.3" fill="none" marker-end="url(#aA)"/>
+<rect x="334" y="1174" width="66" height="13" rx="3" fill="#FAEEDA"/>
+<text x="367" y="1184" text-anchor="middle" font-size="7.5" fill="#854F0B" font-weight="600">Partial → N15</text>
+
+<!-- N13 → N16(P4) no path -->
+<path d="M440 1169 L540 1169 L540 1207" stroke="#DC2626" stroke-width="1.3" fill="none" marker-end="url(#aR)"/>
+<rect x="448" y="1161" width="72" height="13" rx="3" fill="#FCEBEB"/>
+<text x="484" y="1171" text-anchor="middle" font-size="7.5" fill="#A32D2D" font-weight="600">No path → N16</text>
+
+<!-- N14 y=1208 -->
+<rect x="40" y="1207" width="168" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="46" y="1213" width="32" height="32" rx="6" fill="#2563EB"/>
+<circle cx="62" cy="1226" r="6" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M59 1223c0-1.7 1.3-3 3-3s3 1.3 3 3c0 1.3-.8 2.4-2 2.8V1231" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<circle cx="62" cy="1235" r=".8" fill="white"/>
+<text x="85" y="1223" font-size="9" font-weight="700" fill="#111">N14 · Roadmap LLM</text>
+<text x="85" y="1235" font-size="7.5" fill="#777">LLM Step · path found branch</text>
+
+<!-- N15(P4) y=1208 -->
+<rect x="245" y="1207" width="168" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="251" y="1213" width="32" height="32" rx="6" fill="#2563EB"/>
+<circle cx="267" cy="1226" r="6" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M264 1223c0-1.7 1.3-3 3-3s3 1.3 3 3c0 1.3-.8 2.4-2 2.8V1231" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<circle cx="267" cy="1235" r=".8" fill="white"/>
+<text x="290" y="1223" font-size="9" font-weight="700" fill="#111">N15 · Rehab plan LLM</text>
+<text x="290" y="1235" font-size="7.5" fill="#777">LLM Step · partial branch</text>
+
+<!-- N16(P4) y=1208 -->
+<rect x="455" y="1207" width="168" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="461" y="1213" width="32" height="32" rx="6" fill="#7C3AED"/>
+<path d="M469 1224l-4 5 4 5M481 1224l4 5-4 5M478 1221l-4 14" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="500" y="1223" font-size="9" font-weight="700" fill="#111">N16 · Alt funding</text>
+<text x="500" y="1235" font-size="7.5" fill="#777">Custom Code · no path branch</text>
+
+<!-- all three → N17 -->
+<path d="M124 1259 L124 1282 L330 1282" stroke="#059669" stroke-width="1.3" fill="none" marker-end="url(#aG)"/>
+<path d="M329 1259 L329 1282" stroke="#D97706" stroke-width="1.3" fill="none"/>
+<path d="M539 1259 L539 1282 L330 1282" stroke="#DC2626" stroke-width="1.3" fill="none" marker-end="url(#aR)"/>
+<line x1="329" y1="1282" x2="329" y2="1298" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- merge label -->
+<rect x="234" y="1272" width="190" height="13" rx="3" fill="#EAF3DE" stroke="#97C459" stroke-width="0.8"/>
+<text x="329" y="1282" text-anchor="middle" font-size="7.5" fill="#27500A" font-weight="700">All paths + Rehab → N17</text>
+
+<!-- N17 y=1299 -->
+<rect x="220" y="1298" width="220" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="226" y="1304" width="32" height="32" rx="6" fill="#16A34A"/>
+<path d="M231 1310h22M231 1316h22M231 1322h22" stroke="white" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<text x="265" y="1315" font-size="9" font-weight="700" fill="#111">N17 · Plan merge</text>
+<text x="265" y="1327" font-size="7.5" fill="#777">Merge/Join · unify plan + context</text>
+<text x="265" y="1338" font-size="7" fill="#aaa">all paths including rehab</text>
+
+<!-- arrow N17→N19 -->
+<line x1="330" y1="1350" x2="330" y2="1370" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- ===== PHASE 5 ===== -->
+
+<!-- N19 y=1371 -->
+<rect x="220" y="1370" width="220" height="52" rx="7" fill="#fff" stroke="#DC2626" stroke-width="1.2"/>
+<rect x="226" y="1376" width="32" height="32" rx="6" fill="#DC2626"/>
+<circle cx="242" cy="1389" r="6" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M242 1385v5M242 1392v1.5" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="265" y="1386" font-size="9" font-weight="700" fill="#111">N19 · Output guardrail</text>
+<text x="265" y="1398" font-size="7.5" fill="#555">Evaluator/Guardrail · feasibility check</text>
+<text x="265" y="1410" font-size="7" fill="#aaa">PASS → N20 | FAIL → N20 escalate</text>
+
+<!-- N19 PASS → N20 -->
+<path d="M280 1422 L280 1448" stroke="#059669" stroke-width="1.3" fill="none" marker-end="url(#aG)"/>
+<rect x="218" y="1426" width="55" height="13" rx="3" fill="#E1F5EE"/>
+<text x="245" y="1436" text-anchor="middle" font-size="7.5" fill="#0F6E56" font-weight="600">PASS → N20</text>
+
+<!-- N19 FAIL → N20 escalate (separate red arrow) -->
+<path d="M440 1396 L490 1396 L490 1464 L440 1464" stroke="#DC2626" stroke-width="1.5" fill="none" marker-end="url(#aR)"/>
+<rect x="444" y="1388" width="90" height="13" rx="3" fill="#FCEBEB"/>
+<text x="489" y="1398" text-anchor="middle" font-size="7.5" fill="#A32D2D" font-weight="600">FAIL → N20 escalate</text>
+
+<!-- N20 y=1449 -->
+<rect x="220" y="1448" width="220" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="226" y="1454" width="32" height="32" rx="6" fill="#991B1B"/>
+<circle cx="242" cy="1464" r="5" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M234 1480c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="white" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<text x="265" y="1464" font-size="9" font-weight="700" fill="#111">N20 · Human handoff check</text>
+<text x="265" y="1476" font-size="7.5" fill="#777">Human Handoff · flag + escalate FAIL</text>
+
+<!-- arrow N20→N21 -->
+<line x1="330" y1="1500" x2="330" y2="1518" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N21 y=1519 -->
+<rect x="220" y="1518" width="220" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="226" y="1524" width="32" height="32" rx="6" fill="#16A34A"/>
+<rect x="231" y="1529" width="22" height="16" rx="2" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M234 1537h14M234 1541h9" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="265" y="1535" font-size="9" font-weight="700" fill="#111">N21 · Output formatter</text>
+<text x="265" y="1547" font-size="7.5" fill="#777">Output Formatter · Hindi/English JSON</text>
+
+<!-- arrow N21→N22 -->
+<line x1="330" y1="1570" x2="330" y2="1588" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N22 y=1589 -->
+<rect x="220" y="1588" width="220" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="226" y="1594" width="32" height="32" rx="6" fill="#475569"/>
+<path d="M234 1610h16M244 1604l6 6-6 6" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="265" y="1604" font-size="9" font-weight="700" fill="#111">N22 · Final output</text>
+<text x="265" y="1616" font-size="7.5" fill="#777">Output · roadmap / rehab / alt funding</text>
+<text x="265" y="1627" font-size="7" fill="#aaa">Borrower · Loan Officer · Compliance</text>
+
+<!-- ===== FALLBACK CHAIN ===== -->
+
+<!-- N23 y=1611 -->
+<rect x="220" y="1610" width="220" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="226" y="1616" width="32" height="32" rx="6" fill="#374151"/>
+<path d="M236 1623c-2 2-3 4.5-3 7.5s1 5.5 3 7.5M248 1623c2 2 3 4.5 3 7.5s-1 5.5-3 7.5" stroke="white" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<circle cx="242" cy="1630.5" r="3" stroke="white" stroke-width="1.2" fill="none"/>
+<text x="265" y="1627" font-size="9" font-weight="700" fill="#111">N23 · Global retry / fallback</text>
+<text x="265" y="1639" font-size="7.5" fill="#777">Retry/Fallback · offline score + template</text>
+
+<!-- arrow N23→N24 -->
+<line x1="330" y1="1662" x2="330" y2="1680" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N24 y=1681 -->
+<rect x="220" y="1680" width="220" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="226" y="1686" width="32" height="32" rx="6" fill="#16A34A"/>
+<rect x="231" y="1691" width="22" height="16" rx="2" stroke="white" stroke-width="1.3" fill="none"/>
+<path d="M234 1699h14M234 1703h9" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="265" y="1697" font-size="9" font-weight="700" fill="#111">N24 · Fallback formatter</text>
+<text x="265" y="1709" font-size="7.5" fill="#777">Output Formatter · degraded plan</text>
+
+<!-- arrow N24→N25 -->
+<line x1="330" y1="1732" x2="330" y2="1750" stroke="#999" stroke-width="1.3" marker-end="url(#ag)"/>
+
+<!-- N25 y=1751 -->
+<rect x="220" y="1750" width="220" height="52" rx="7" fill="#fff" stroke="#ccc" stroke-width="0.8"/>
+<rect x="226" y="1756" width="32" height="32" rx="6" fill="#65a30d"/>
+<path d="M234 1772h16M244 1766l6 6-6 6" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="265" y="1766" font-size="9" font-weight="700" fill="#111">N25 · Fallback output</text>
+<text x="265" y="1778" font-size="7.5" fill="#777">Output · graceful degraded roadmap</text>
+
+<!-- API fail line termination at N23 -->
+<line x1="630" y1="1636" x2="440" y2="1636" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="5 3" fill="none" marker-end="url(#aR)"/>
+
+</svg>
+</div>

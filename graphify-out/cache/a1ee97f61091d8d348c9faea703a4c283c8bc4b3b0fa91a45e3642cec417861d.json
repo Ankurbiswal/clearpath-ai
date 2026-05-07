@@ -1,0 +1,1 @@
+{"nodes": [{"id": "scratch_py", "label": "scratch.py", "file_type": "code", "source_file": "scratch.py", "source_location": "L1"}], "edges": [{"source": "scratch_py", "target": "re", "relation": "imports", "confidence": "EXTRACTED", "source_file": "scratch.py", "source_location": "L1", "weight": 1.0}], "raw_calls": []}
